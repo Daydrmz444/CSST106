@@ -1,0 +1,11 @@
+
+video 1/1 (frame 1/4) samples/bus_clip.mp4: 640x480 4 persons, 1 bus, 8037.1ms
+samples/bus_clip.mp4: 5 objects, 8037.1 ms inference
+video 1/1 (frame 2/4) samples/bus_clip.mp4: 640x480 4 persons, 1 bus, 7452.0ms
+samples/bus_clip.mp4: 5 objects, 7452.0 ms inference
+video 1/1 (frame 3/4) samples/bus_clip.mp4: 640x480 4 persons, 1 bus, 8275.9ms
+samples/bus_clip.mp4: 5 objects, 8275.9 ms inference
+video 1/1 (frame 4/4) samples/bus_clip.mp4: 640x480 4 persons, 1 bus, 7983.3ms
+samples/bus_clip.mp4: 5 objects, 7983.3 ms inference
+Speed: 91.7ms preprocess, 7937.1ms inference, 69.4ms postprocess per image at shape (1, 3, 640, 480)
+Results saved to outputs/lab06/predict-3

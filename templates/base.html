@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0c">
+  <title>{% block title %}CSST106 Computer Vision Labs{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='lab.css') }}">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner page-width">
+      <a class="wordmark" href="{{ url_for('index') }}">CSST106</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}"{% if lab_id is undefined %} aria-current="page"{% endif %}>Overview</a>
+        <a href="{{ url_for('lab', lab_id='01') }}"{% if lab_id is defined %} aria-current="location"{% endif %}>Labs</a>
+      </nav>
+      <a class="source-link" href="https://github.com/Daydrmz444/CSST106" target="_blank" rel="noopener">GitHub Source</a>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

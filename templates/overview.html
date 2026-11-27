@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main id="main" class="overview page-width">
+  <section class="hero" aria-labelledby="overview-title">
+    <img class="hero-image" src="{{ url_for('sample_file', filename='scene.jpg') }}" alt="" fetchpriority="high">
+    <div class="hero-content">
+      <p class="hero-author">CJ ELEAZAR</p>
+      <h1 id="overview-title"><span>CSST106</span> Computer Vision Labs</h1>
+      <p class="hero-description">Run seven computer vision labs, from basic image processing to object detection and segmentation.</p>
+      <a class="primary" href="{{ url_for('lab', lab_id='01') }}">Open Lab 01</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

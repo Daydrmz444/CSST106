@@ -1,0 +1,10 @@
+.venv/
+.deps/
+__pycache__/
+*.py[cod]
+.runtime/
+*.pt
+*.pth
+runs/
+.ruff_cache/
+/outputs/

@@ -1,0 +1,5 @@
+Otsu: 1.000
+Adaptive: 0.245
+Region growing: 0.669
+Watershed mask: 0.971
+Contour fills: 0.982

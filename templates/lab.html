@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Lab {{ lab_id }} · {{ lab.title }} | CSST106{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='lab.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<main id="main" class="lab-page page-width">
+  <nav class="lab-nav" aria-label="Lab activities">
+    {% for id, item in labs.items() %}
+    <a href="{{ url_for('lab', lab_id=id) }}" aria-label="Lab {{ id }} · {{ item.title }}"{% if id == lab_id %} aria-current="page"{% endif %}>Lab {{ id }}</a>
+    {% endfor %}
+  </nav>
+  <header class="lab-heading">
+    <div>
+      <p class="lab-number">Lab {{ lab_id }}</p>
+      <h1>{{ lab.report_title }}</h1>
+      <p class="objective"><strong>Objective</strong> {{ lab.description }}</p>
+    </div>
+    {% if report %}
+    <a class="report-link" id="report-open" href="{{ url_for('report_file', filename=report.name, view='inline') }}"
+       aria-haspopup="dialog" aria-controls="report-dialog" target="_blank" rel="noopener">View Lab Report</a>
+    {% endif %}
+  </header>
+  <div class="workbench">
+    <section class="box inputs" aria-labelledby="inputs-title">
+      <div class="box-heading"><h2 id="inputs-title">{{ "Dataset" if lab_id == "05" else "Input" }}</h2></div>
+      <form id="lab-form" action="{{ url_for('process', lab_id=lab_id) }}" data-lab="{{ lab_id }}">
+        {% if lab_id == "05" %}
+        <div class="dataset"><strong>Labeled Faces in the Wild</strong><small>80/20 holdout · 150 principal components</small></div>
+        {% else %}
+        <div class="source-toggle" role="group" aria-label="Input source">
+          <button type="button" data-source="sample" aria-pressed="true">Sample</button>
+          <button type="button" data-source="upload" aria-pressed="false">Upload</button>
+        </div>
+        <input type="hidden" name="source" value="sample">
+        {% if lab_id == "06" %}
+        <label class="field">Media type
+          <select name="media"><option value="image">Image</option><option value="video">Video</option><option value="camera">Webcam snapshot</option></select>
+        </label>
+        {% endif %}
+        <div id="sample-panel">
+          {% for sample in lab.samples %}
+          {% if sample.endswith(".mp4") %}
+          <figure class="sample" data-media="video" hidden>
+            <video controls muted preload="metadata" src="{{ url_for('sample_file', filename=sample) }}"></video>
+            <figcaption>{{ sample }}</figcaption>
+          </figure>
+          {% else %}
+          <figure class="sample" {% if lab_id == "06" %}data-media="image"{% endif %}>
+            <img src="{{ url_for('sample_file', filename=sample) }}" alt="Bundled sample {{ sample }}">
+            <figcaption>{{ sample }}{% if lab_id == "07" %} · {{ "classical methods" if loop.first else "DeepLabV3" }}{% endif %}</figcaption>
+          </figure>
+          {% endif %}
+          {% endfor %}
+        </div>
+        <div id="upload-panel" hidden>
+          <label class="field">{{ "Image A" if lab_id == "04" else "Media file" if lab_id == "06" else "Image file" }}
+            <input class="file-input" type="file" name="image" accept=".png,.jpg,.jpeg,.webp,.bmp">
+          </label>
+          {% if lab_id == "04" %}
+          <label class="field">Image B
+            <input class="file-input" type="file" name="image_b" accept=".png,.jpg,.jpeg,.webp,.bmp">
+          </label>
+          {% endif %}
+          <p class="field-note">{{ lab.formats }}</p>
+        </div>
+        {% if lab_id == "06" %}
+        <div id="camera-panel" hidden>
+          <button type="button" class="secondary" id="start-camera">Enable camera</button>
+          <video id="camera" autoplay muted playsinline hidden></video>
+        </div>
+        <label class="field">Confidence threshold
+          <input name="confidence" type="number" min="0.01" max="1" step="0.01" value="0.25">
+        </label>
+        {% endif %}
+        {% if lab_id == "02" %}
+        <div class="field-row">
+          <label class="field">Canny low<input name="low" type="number" min="0" max="254" value="100"></label>
+          <label class="field">Canny high<input name="high" type="number" min="1" max="255" value="200"></label>
+        </div>
+        {% endif %}
+        {% if lab_id == "04" %}
+        <label class="field">SURF Hessian threshold
+          <input name="hessian" type="number" step="1" min="1" max="50000" value="400">
+        </label>
+        {% endif %}
+        {% if lab_id == "07" %}
+        <details>
+          <summary>Segmentation settings</summary>
+          <div class="field-row">
+            <label class="field">Seed X (px)<input name="seed_x" type="number" min="0" placeholder="Auto"></label>
+            <label class="field">Seed Y (px)<input name="seed_y" type="number" min="0" placeholder="Auto"></label>
+          </div>
+          <label class="field">Tolerance<input name="tolerance" type="number" min="0" max="255" value="15"></label>
+          <label class="check-field"><input name="dark" type="checkbox" value="1"> Dark foreground</label>
+        </details>
+        <label class="field">Ground-truth mask <small>(optional)</small>
+          <input class="file-input" name="mask" type="file" accept=".png,.bmp">
+        </label>
+        <p class="field-note">The circles sample includes a mask. For uploads, use a matching binary PNG or BMP with white foreground.</p>
+        {% endif %}
+        {% endif %}
+        <button class="run primary" type="submit"><span class="run-spinner" aria-hidden="true"></span>{{ lab.action }}</button>
+        {% if lab_id == "05" %}<p class="field-note">Loads the archived lab results. See the README to reproduce the evaluation.</p>{% endif %}
+        {% if lab_id == "06" %}<p class="field-note">Videos up to 15 seconds, 450 frames, and a 64 MB request limit.</p>{% endif %}
+      </form>
+    </section>
+    <section class="box outputs" aria-labelledby="results-title">
+      <div class="box-heading results-heading">
+        <h2 id="results-title">Output</h2>
+        <span class="run-state" id="run-state" role="status"></span>
+      </div>
+      <div id="feedback" role="alert" hidden></div>
+      <div id="result" aria-live="polite" aria-busy="false">
+        <div class="empty">
+          <p>{{ "Load the LFW evaluation to view the archived results." if lab_id == "05" else "Run the lab to see its output." }}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+{% if report %}
+<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-title">
+  <header class="report-heading">
+    <h2 id="report-title">Lab {{ lab_id }} Report</h2>
+    <div class="report-actions">
+      <a href="{{ url_for('report_file', filename=report.name) }}" download>Download PDF</a>
+      <a href="{{ url_for('report_file', filename=report.name, view='inline') }}" target="_blank" rel="noopener">Open in New Tab</a>
+      <form method="dialog"><button class="report-link" type="submit" autofocus>Close</button></form>
+    </div>
+  </header>
+  <iframe title="Lab {{ lab_id }} report PDF"></iframe>
+</dialog>
+{% endif %}
+{% endblock %}

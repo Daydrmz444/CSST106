@@ -1,0 +1,9 @@
+# Replace the absolute path and names with your annotated dataset details.
+path: /absolute/path/to/dataset
+train: images/train
+val: images/val
+# Add only if you collected a separate labeled test split:
+# test: images/test
+names:
+  0: bottle
+  1: cup

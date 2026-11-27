@@ -1,0 +1,21 @@
+Ultralytics 8.4.220 🚀 Python-3.12.14 torch-2.15.0+cpu CPU (AMD EPYC 9V74 80-Core Processor)
+YOLO11n summary (fused): 100 layers, 2,616,248 parameters, 0 gradients, 6.5 GFLOPs
+val: Fast image access ✅ (ping: 0.0±0.0 ms, read: 1690.0±1006.4 MB/s, size: 54.0 KB)
+
+[Kval: Scanning datasets/coco8/labels/val.cache... 4 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 4/4 106.2Kit/s 0.0s
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 4.8it/s 0.2s
+                   all          4         17      0.751      0.933      0.949       0.66
+                person          3         10      0.738        0.6      0.696      0.322
+                   dog          1          1      0.645          1          1        0.7
+                 horse          1          2       0.73          1          1      0.676
+              elephant          1          2      0.887          1          1       0.36
+              umbrella          1          1      0.611          1          1          1
+          potted plant          1          1      0.894          1          1        0.9
+Speed: 3.9ms preprocess, 39.8ms inference, 0.0ms loss, 0.7ms postprocess per image
+Results saved to outputs/lab06/val
+metrics/precision(B): 0.7508
+metrics/recall(B): 0.9333
+metrics/mAP50(B): 0.9493
+metrics/mAP50-95(B): 0.6597
+fitness: 0.6597

@@ -1,0 +1,19 @@
+Samples: 1288. Dimensions: 50 x 37. Classes: 7.
+Train/test: 1030/258. Model components: 150.
+Exact full-spectrum components for 90%: 85.
+Variance retained by the randomized 150-component model: 94.56%.
+Test accuracy: 84.88%.
+
+                   precision    recall  f1-score   support
+
+     Ariel Sharon       1.00      0.64      0.78        11
+     Colin Powell       0.63      0.96      0.76        47
+  Donald Rumsfeld       0.83      0.68      0.75        22
+    George W Bush       0.94      0.91      0.92       119
+Gerhard Schroeder       0.89      0.89      0.89        19
+      Hugo Chavez       1.00      0.46      0.63        13
+       Tony Blair       0.95      0.78      0.86        27
+
+         accuracy                           0.85       258
+        macro avg       0.89      0.76      0.80       258
+     weighted avg       0.88      0.85      0.85       258
